@@ -1,0 +1,65 @@
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        int left =0;
+
+        for (int right = 0; right < nums.length; right++){
+            if(nums[right]!= val){
+                nums[left]= nums[right];
+                left++;
+            }
+        }
+        return left;
+    }
+}
+
+Problem:
+Remove all occurrences of val from an array in-place and return the new length. Order of remaining elements doesn’t matter.
+
+Approach: Two Pointers (Slow/Fast)
+
+Initialize pointer
+
+left = 0   # position to place the next non-val element
+
+
+Iterate with right pointer
+
+for right in 0..n-1:
+    if nums[right] != val:
+        nums[left] = nums[right]   # move element to the "left"
+        left++
+
+
+Return left
+
+left = new length of array after removals
+
+Example
+
+Input:
+
+nums = [3,2,2,3,4], val = 3
+
+
+Process:
+
+right=0 → nums[0]=3 → skip
+right=1 → nums[1]=2 → nums[0]=2, left=1
+right=2 → nums[2]=2 → nums[1]=2, left=2
+right=3 → nums[3]=3 → skip
+right=4 → nums[4]=4 → nums[2]=4, left=3
+
+
+Output: length=3, array = [2,2,4,...] (remaining elements order doesn't matter)
+
+Complexity
+Metric	Complexity
+Time	O(n) → traverse array once
+Space	O(1) → in-place
+Key Points
+
+Two-pointer technique: left tracks position for next non-val element.
+
+Efficient O(n) time, O(1) space.
+
+Useful for in-place removal problems.

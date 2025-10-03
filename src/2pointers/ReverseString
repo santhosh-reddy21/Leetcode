@@ -1,0 +1,52 @@
+class Solution {
+    public void reverseString(char[] s) {
+        int left = 0;
+        int right = s.length -1;
+
+        while(left < right){
+            char temp = s[left];
+            s[left] = s[right];
+            s[right] = temp;
+
+            left ++;
+            right--;
+        }
+    }
+}
+
+Reverse a character array in-place.
+
+Approach: Two Pointers
+
+Initialize pointers
+
+left = 0, right = s.length - 1
+
+
+Swap until pointers meet
+
+while (left < right):
+    temp = s[left]
+    s[left] = s[right]
+    s[right] = temp
+    left++
+    right--
+
+
+Done → array reversed in-place
+
+Example
+
+Input: ['h','e','l','l','o']
+Output: ['o','l','l','e','h']
+
+Step-by-step:
+
+swap h & o → ['o','e','l','l','h']
+swap e & l → ['o','l','l','e','h']
+done
+
+Complexity
+Metric	Complexity
+Time	O(n) → Each element visited once
+Space	O(1) → In-place swap, constant extra space

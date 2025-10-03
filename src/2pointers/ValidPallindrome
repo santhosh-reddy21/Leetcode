@@ -1,0 +1,94 @@
+class Solution {
+    public boolean isPalindrome(String s) {
+        if(s==null){
+            return false;
+        }
+
+        int left = 0;
+        int right = s.length() -1;
+
+        while(left<right){
+            while (left<right && !Character.isLetterOrDigit(s.charAt(left))){
+                left ++;
+            }
+            while(left<right && !Character.isLetterOrDigit(s.charAt(right))){
+                right --;
+            }
+
+           if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
+    return false;
+}
+
+            left ++;
+            right --;
+        }
+        return true;
+    }
+}
+
+
+Problem:
+Check if a string s is a palindrome, considering only alphanumeric characters and ignoring cases.
+
+Approach: Two Pointers
+
+Edge Case
+
+if (s == null) return false;
+Initialize pointers
+
+java
+Copy code
+left = 0
+right = s.length() - 1
+Move pointers toward each other
+
+Skip non-alphanumeric characters:
+
+java
+Copy code
+while (left<right && !Character.isLetterOrDigit(s.charAt(left))) left++;
+while (left<right && !Character.isLetterOrDigit(s.charAt(right))) right--;
+Compare characters (case-insensitive)
+
+java
+Copy code
+if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right)))
+    return false;
+Move pointers
+
+java
+Copy code
+left++
+right--
+Return true if no mismatch found:
+
+java
+Copy code
+return true;
+Example
+Input: "A man, a plan, a canal: Panama"
+Process:
+
+sql
+Copy code
+left='A', right='a' → match
+left='m', right='m' → match
+skip commas/spaces
+...
+Final → true
+Input: "race a car" → false
+
+Complexity
+Metric	Complexity
+Time	O(n) → Each character visited at most once
+Space	O(1) → Constant extra space (ignores recursion/stack)
+
+Key Points
+Two-pointer technique works efficiently for palindrome check.
+
+Ignore non-alphanumeric characters with Character.isLetterOrDigit().
+
+Case-insensitive comparison with Character.toLowerCase().
+
+Works for null strings → return false.

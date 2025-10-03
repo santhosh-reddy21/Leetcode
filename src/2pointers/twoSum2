@@ -1,0 +1,59 @@
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        int left = 0;
+        int right = numbers.length - 1;
+
+        while (left < right){
+            int sum = numbers[left] + numbers[right];
+
+            if(sum == target){
+                return new int[] {left + 1, right + 1};
+            } else if (sum < target){
+                left ++;
+            }else{
+                right --;
+            }
+        }
+        return new int[] {-1,-1};
+    }
+}
+
+Problem:
+Find two numbers in a sorted array that add up to target. Return 1-based indices.
+
+Approach: Two Pointers
+
+Initialize pointers
+
+left = 0, right = numbers.length - 1
+
+
+Loop while left < right
+
+sum = numbers[left] + numbers[right]
+
+
+Check sum
+
+sum == target → return [left + 1, right + 1]
+
+sum < target → move left right (left++)
+
+sum > target → move right left (right--)
+
+If no solution → return [-1, -1]
+
+Example
+numbers = [2, 7, 11, 15], target = 9
+Steps:
+left=0(2), right=3(15) → sum=17 → right--
+left=0(2), right=2(11) → sum=13 → right--
+left=0(2), right=1(7) → sum=9 → ✅ return [1,2]
+
+Complexity
+
+Time: O(n) → each pointer moves at most once
+
+Space: O(1) → constant extra space
+
+Tip: Works only on sorted arrays. Two pointers shrink the search space efficiently.

@@ -1,0 +1,22 @@
+BRUTE FORCE APPROACH:
+class Solution {
+    public boolean hasDuplicate(int[] nums) {
+        for (int i = 0; i <nums.length; i++){
+            for (int j = i + 1; j<nums.length; j++){
+                if(nums[i]==nums[j]){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+Time complexity:O(n) sqaure
+Space complexity:O(1)
+
+HAST SET LENGTH APPROACH:
+public class Solution {
+    public boolean hasDuplicate(int[] nums) {
+        return Arrays.stream(nums).distinct().count() < nums.length;
+    }
+}
